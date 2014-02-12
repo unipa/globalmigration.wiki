@@ -1,0 +1,140 @@
+D3 is a JavaScript library which empowers creating beautiful interactive visualisations.
+D3 was [created 2010 by Mike Bostock](https://github.com/mbostock/d3/commit/b2aa3c7355f46634738b46789c649c4e2da94e3e) and sponsored by his employer, [The New York Times](http://www.nytimes.com/).
+It has since received great attention.
+
+The strength of D3 lies in its unique way to join data to DOM elements:
+
+```js
+d3.selectAll("p")
+  .data(['Visualising', 'Migration', 'Flow', 'Data'])
+  .text(function(d) { return d; });
+```
+
+Here we first select all paragraph DOM elements with a CSS selector (in fact D3 supports CSS3),
+bind some data to them and make changes dependend on that data.
+Explaining D3 in deaph is out scope, One can read more about data joins in [Mike Bostock blog](http://bost.ocks.org/mike/join/).
+D3 combined with inlined SVG renders it possible to create [interactive charts in the browser]([examples Gallery](https://github.com/mbostock/d3/wiki/Gallery)).
+
+
+## Project Structure
+The source code is hosted on [Github](https://github.com): https://github.com/null2/globalmigration.
+The project uses [Grunt](http://gruntjs.com/) as a build tool, which performs the following tasks:
+
+* Lint JavaScript files
+* Run unit tests
+* Filter data
+* Compile data
+
+The website consists of one single HTML file, which references [several JavaScript files](https://github.com/null2/globalmigration/tree/master/lib).
+The chart is initialized and configured from within a `<script>` tag:
+
+```js
+d3.json('json/migrations.json', function(data) {
+  var chart = Globalmigration.chart(data, {
+    element: '#diagram',
+    animationDuration: 500,
+    margin: 125,
+    arcPadding: 0.04,
+    layout: {
+      threshold: 50000,
+      labelThreshold: 5000
+    }
+  });
+
+  chart.draw(2005);
+});
+```
+
+First, the `migrations.json` data is requested and parsed via `d3.json`.
+Once loaded, it gets passed to `Globalmigration.chart` together with some configuration options.
+
+## Data Preperation
+The `migrations.json` file is preprocessed to minimize computation needs on the client.
+Processing is taken in two steps:
+
+1. Filter countries
+2. Build matrix
+
+The input CSV looks like this:
+
+```csv
+originregion_id,originregion_name,destinationregion_id,destinationregion_name,regionflow_1990,regionflow_1995,regionflow_2000,regionflow_2005,xxx,origin_iso,origin_name,destination_iso,destination_name,countryflow_1990,countryflow_1995,countryflow_2000,countryflow_2005
+10,"Latin America",10,"Latin America",638385,628290,680458,671267,,"ABW","Aruba","ABW","Aruba",0,0,0,0
+10,"Latin America",6,"South Asia",6881,4620,833,192,,"ABW","Aruba","AFG","Afghanistan",0,0,0,0
+```
+
+Step one takes a 'countries.csv' file which specifies whether a country should be displayed:
+
+```csv
+iso,show (1 = yes; 2 = no)
+USA,1
+FIN,0
+```
+
+The output csv file is then preprocessed and converted to a JSON file:
+
+```json
+{
+  "regions": [0, 3, 36, 61, 74, 88, 96, 101, 110, 113],
+  "names": [
+    "North America",
+    "Canada",
+    "United States",
+    "Africa",
+    "Angola",
+    ...
+    "Venezuela"
+  ],
+  "matrix": {
+    "2005": [
+      [ 139950, ... 8621 ],
+      [ 51564, ... 458 ],
+      ...
+    ],
+    "1990": [
+      ...
+    ]
+  }
+}
+```
+
+`regions` lists the indices where regions start.
+`names` map indices to labels.
+`matrix` lists the migration streams per year.
+
+
+## Extending D3
+### [`d3.layout.chord`](https://github.com/mbostock/d3/wiki/Chord-Layout)
+* One chord per direction
+* Add data (used in tooltips)
+
+### [`d3.svg.chord`](https://github.com/mbostock/d3/wiki/SVG-Shapes#wiki-chord)
+* Add padding
+
+## Other tasks
+### Compute color variations for each country based on region color
+
+### Info Tooltips
+* group info
+* chord info
+
+### Transitions
+* Country - Region (closing a region)
+* meld previous chord
+
+### Timeline
+* remember the groups
+* Remember the chords
+
+### Calculate label position
+
+### hide other chords on mouseover
+
+### Act on resize / resposiveness
+* Set svg width
+
+## Some words on performance
+* optimize initial rendering time
+* FF bad
+* Chrome/Chromium good
+
