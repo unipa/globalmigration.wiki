@@ -1,3 +1,5 @@
+# Creating interactive circular plots for the web using D3
+
 D3 is a JavaScript library which empowers creating beautiful interactive visualisations.
 D3 was [created 2010 by Mike Bostock](https://github.com/mbostock/d3/commit/b2aa3c7355f46634738b46789c649c4e2da94e3e) and sponsored by his employer, [The New York Times](http://www.nytimes.com/).
 It has since received great attention.
