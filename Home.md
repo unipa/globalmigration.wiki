@@ -214,3 +214,5 @@ can be found together with the extended
 in the projects `lib/` folder.
 
 TODO: conclusion / summary
+* OpenWeb technologies rendered interactive possible / made them widely used
+* Interactive visualisations made data explorable at all
