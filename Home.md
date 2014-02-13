@@ -1,10 +1,42 @@
 # Creating interactive circular plots for the web using D3
+TODO: write intro
+* Goals
+* Example: Globalmigrationplot
+* Interaction
+* Technologies used: HTML, CSS, JavaScript, D3, SVG, Grunt
 
+## A short introduction to D3
 D3 is a JavaScript library which empowers creating beautiful interactive visualisations.
-D3 was [created 2010 by Mike Bostock](https://github.com/mbostock/d3/commit/b2aa3c7355f46634738b46789c649c4e2da94e3e) and sponsored by his employer, [The New York Times](http://www.nytimes.com/).
-It has since received great attention.
+D3 was [created 2010 by Mike Bostock](https://github.com/mbostock/d3/commit/b2aa3c7355f46634738b46789c649c4e2da94e3e)
+and sponsored by his employer, [The New York Times](http://www.nytimes.com/).
+It has since received great attention and is used in various scenarios,
+especially for data visualisations.
 
-The strength of D3 lies in its unique way to join data to DOM elements:
+The strength of D3 lies in its unique way to join data to DOM elements,
+which enables very efficient DOM manipulations. A typical selection could be
+
+```js
+d3.selectAll('p');
+```
+
+This selects all paragraphs in the document. This equals to the [W3C Selectors API](http://www.w3.org/TR/selectors-api/)
+
+```js
+document.getElementsByTagName('p');
+```
+
+with a the difference that it returns a [D3 Selection Object](https://github.com/mbostock/d3/wiki/Selections)
+on which plenty of methods can be called. One of the most important features of D3
+is [data binding](https://github.com/mbostock/d3/wiki/Selections#wiki-data):
+
+```js
+d3.selectAll("p")
+  .data(['Visualising', 'Migration', 'Flow', 'Data']);
+```
+
+Here an array containing the four elements 'Visualising', 'Migration', 'Flow' and 'Data'
+are bound to the previously selected paragraphs. Now it is possible to manipulate the selected
+DOM nodes depending on that data:
 
 ```js
 d3.selectAll("p")
@@ -12,11 +44,50 @@ d3.selectAll("p")
   .text(function(d) { return d; });
 ```
 
-Here we first select all paragraph DOM elements with a CSS selector (in fact D3 supports CSS3),
-bind some data to them and make changes dependend on that data.
-Explaining D3 in deaph is out scope, One can read more about data joins in [Mike Bostock blog](http://bost.ocks.org/mike/join/).
-D3 combined with inlined SVG renders it possible to create [interactive charts in the browser]([examples Gallery](https://github.com/mbostock/d3/wiki/Gallery)).
+This assumes that there are already enough elements in the DOM.
+The code above updates only the first four paragraphs found in the page and leaves the other ones untouched.
 
+D3 provides powerful methods to insert, update and remove nodes as needed.
+This way you can generate the DOM with D3 based on data:
+
+```js
+// Select
+var p = d3.selectAll("p")
+  // Join
+  .data(['Visualising', 'Migration', 'Flow', 'Data']);
+  
+// Enter
+p.enter().append('p');
+
+// Exit
+p.exit().remove();
+
+// Update
+p.text(String);
+```
+
+This works by D3 creating a virtual selection with placeholder nodes bound to the missing nodes.
+`enter` and `exit` are just filters on the selection which return nodes which are missing respective supernumerous in the DOM.
+
+These are the core conzepts of D3. Explaining D3 in depht is out scope,
+one can read more about data joins in [Mike Bostock blog](http://bost.ocks.org/mike/join/).
+
+## D3 and SVG
+[Scalable Vector Graphics](http://www.w3.org/Graphics/SVG/) (SVG)
+is an XML-based vector image format that has support for interactivity and animation.
+
+SVG can be embedded in HTML pages and styled with CSS:
+
+```html
+<!DOCTYPE html>
+<h1>Welcome</h1>
+<svg>
+  <rect height="100" width="100" style="fill: #ff00ff" />
+</svg>
+```
+
+D3 combined with inlined SVG renders it possible to create
+[interactive charts in the browser](https://github.com/mbostock/d3/wiki/Gallery).
 
 ## Project Structure
 The source code is hosted on [Github](https://github.com): https://github.com/null2/globalmigration.
@@ -27,7 +98,8 @@ The project uses [Grunt](http://gruntjs.com/) as a build tool, which performs th
 * Filter data
 * Compile data
 
-The website consists of one single HTML file, which references [several JavaScript files](https://github.com/null2/globalmigration/tree/master/lib).
+The website consists of one single HTML file, which references
+[several JavaScript files](https://github.com/null2/globalmigration/tree/master/lib).
 The chart is initialized and configured from within a `<script>` tag:
 
 ```js
