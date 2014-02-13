@@ -88,7 +88,7 @@ p.text(String);
 Here we create any missing paragraph before we set the text content. This works because D3 is creating  a virtual selection with placeholder nodes bound to the missing nodes.
 `enter` and `exit` are just filters on the selection which return nodes which are missing or superflous in the DOM. In the example `enter` adds a paragraph node (appending it to the document), `exit' simply removes paragraphs we dont need for the given dataset.
 
-These are the core concepts of D3, explaining D3 in depth is beyond the scope of this document. For more information about tying addition and removal of nodes based on data, read about data joins in [Mike Bostock's blog](http://bost.ocks.org/mike/join/).
+These are the core concepts of D3, explaining D3 in depth is beyond the scope of this document. For more information about tying addition and removal of nodes to data, read about data joins in [Mike Bostock's blog](http://bost.ocks.org/mike/join/).
 
 ## D3 and SVG
 [Scalable Vector Graphics](http://www.w3.org/Graphics/SVG/) (SVG)
