@@ -6,28 +6,48 @@ TODO: write intro:
 * Technologies used: HTML, CSS, JavaScript, D3, SVG, Grunt
 
 ## A short introduction to D3
-D3 is a JavaScript library which empowers creating beautiful interactive visualisations.
+D3 is a JavaScript library which empowers creating beautiful interactive visualisations in HTML. Although not tied 
+to the Web per se, it is predominantly used to do data-driven manipulations of Web content, especially SVG documents embedded in HTML.
+D3 is the the fourth iteration of a visualization library, its precursors are Prefuse (Java, 2005), Flare (Actionscript, 2007) and Protoviz 
+(Javascript, 2009), all of which the author of D3 had a leading role in.
+
 D3 was [created 2010 by Mike Bostock](https://github.com/mbostock/d3/commit/b2aa3c7355f46634738b46789c649c4e2da94e3e)
 and sponsored by his employer, [The New York Times](http://www.nytimes.com/).
 It has since received great attention and is used in various scenarios,
-especially for data visualisations.
+especially for data visualisations. It has gained considerable traction in the relatively new
+discipline of data journalism.
 
-The strength of D3 lies in its unique way to join data to DOM elements,
-which enables very efficient DOM manipulations. A typical selection could be
+The strength of D3 lies in its unique way to join data to DOM elements (the basic building blocks of HTML and SVG documents),
+which enables very efficient dynamic manipulations of page contents. It all starts with selecting DOM nodes with CSS selectors.
+A typical selection in D3 would be:
 
 ```js
 d3.selectAll('p');
 ```
 
-This selects all paragraphs in the document. This equals to the [W3C Selectors API](http://www.w3.org/TR/selectors-api/)
+This selects all paragraphs (tag name 'p') in the document. The selector strings are the same as in the 
+[W3C Selectors API](http://www.w3.org/TR/selectors-api/), but with a twist on the returned value.
+This is the same selector (all paragraphs in the document) called via the standard javascript DOM API:
 
 ```js
 document.getElementsByTagName('p');
 ```
 
-with a the difference that it returns a [D3 Selection Object](https://github.com/mbostock/d3/wiki/Selections)
-on which plenty of methods can be called. One of the most important features of D3
-is [data binding](https://github.com/mbostock/d3/wiki/Selections#wiki-data):
+That DOM API call returns an array of DOM nodes, as expected, the difference to D3 is that D3
+returns a [D3 Selection Object](https://github.com/mbostock/d3/wiki/Selections),
+on which a plethora of useful methods can be called. All of these methods are chainable, meaning that
+the return value of these methods is again a D3 Object. This leads to the typical D3 coding style
+
+```js
+d3.selectAll(...)
+  .data(...)
+  .attr(...)
+  .text(...)
+  .css(...)
+  ...
+```
+
+The most important feature of D3 is [data binding](https://github.com/mbostock/d3/wiki/Selections#wiki-data):
 
 ```js
 d3.selectAll("p")
@@ -35,8 +55,9 @@ d3.selectAll("p")
 ```
 
 Here an array containing the four elements 'Visualising', 'Migration', 'Flow' and 'Data'
-are bound to the previously selected paragraphs. Now it is possible to manipulate the selected
-DOM nodes depending on that data:
+is bound to the previously selected paragraphs. Now it is possible to manipulate the selected
+DOM nodes depending on that data. For example.we can assign each element of the data array to the text content
+of the paragraphs:
 
 ```js
 d3.selectAll("p")
@@ -44,11 +65,11 @@ d3.selectAll("p")
   .text(function(d) { return d; });
 ```
 
-This assumes that there are already enough elements in the DOM.
-The code above updates only the first four paragraphs found in the page and leaves the other ones untouched.
+This code snippet assumes that there are already enough elements in the DOM.
+The code above updates the first four paragraphs found in the page with and leaves the other ones untouched.
 
-D3 provides powerful methods to insert, update and remove nodes as needed.
-This way you can generate the DOM with D3 based on data:
+D3 provides methods to insert, update and remove nodes as needed, so it spossible to 
+generate the DOM structure based on data:
 
 ```js
 // Select
@@ -69,8 +90,8 @@ p.text(String);
 This works by D3 creating a virtual selection with placeholder nodes bound to the missing nodes.
 `enter` and `exit` are just filters on the selection which return nodes which are missing respective supernumerous in the DOM.
 
-These are the core conzepts of D3. Explaining D3 in depht is out scope,
-one can read more about data joins in [Mike Bostock blog](http://bost.ocks.org/mike/join/).
+These are the core concepts of D3, explaining D3 in depth is beyond the scope of this document. For more information
+about tying addition and removal of nodes based on data, read about data joins in [Mike Bostock's blog](http://bost.ocks.org/mike/join/).
 
 ## D3 and SVG
 [Scalable Vector Graphics](http://www.w3.org/Graphics/SVG/) (SVG)
