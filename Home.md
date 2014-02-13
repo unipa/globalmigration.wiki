@@ -1,5 +1,5 @@
 # Creating interactive circular plots for the web using D3
-TODO: write intro
+TODO: write intro:
 * Goals
 * Example: Globalmigrationplot
 * Interaction
@@ -90,6 +90,8 @@ D3 combined with inlined SVG renders it possible to create
 [interactive graphics in the browser](https://github.com/mbostock/d3/wiki/Gallery).
 
 ## Project Structure
+TODO: describe git, git checkout (or download zip) as well as npm install
+
 The source code of the globalmigration project is hosted on
 [Github](https://github.com): https://github.com/null2/globalmigration.
 
@@ -210,3 +212,5 @@ The modified [chord layout](https://github.com/null2/globalmigration/blob/master
 can be found together with the extended
 [chord shape](https://github.com/null2/globalmigration/blob/master/lib/chord.js)
 in the projects `lib/` folder.
+
+TODO: conclusion / summary
