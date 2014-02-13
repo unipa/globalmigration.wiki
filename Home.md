@@ -51,12 +51,11 @@ The most important feature of D3 is [data binding](https://github.com/mbostock/d
 
 ```js
 d3.selectAll("p")
-  .data(['Visualising', 'Migration', 'Flow', 'Data']);
+  .data(['Visualizing', 'Migration', 'Flow', 'Data']);
 ```
 
-Here an array containing the four elements 'Visualising', 'Migration', 'Flow' and 'Data'
-is bound to the previously selected paragraphs. Now it is possible to manipulate the selected
-DOM nodes depending on that data. For example.we can assign each element of the data array to the text content
+Here an array containing the four elements 'Visualizing', 'Migration', 'Flow' and 'Data'
+is bound to the previously selected paragraphs. Now it is possible to manipulate the selection depending on that data. For example we can assign each element of the data array to the text content
 of the paragraphs:
 
 ```js
@@ -65,17 +64,16 @@ d3.selectAll("p")
   .text(function(d) { return d; });
 ```
 
-This code snippet assumes that there are already enough elements in the DOM.
-The code above updates the first four paragraphs found in the page with and leaves the other ones untouched.
+This code snippet assumes that there are already enough elements in the DOM and updates the first four paragraphs found in the page with our four strings and leaves any other paragraph untouched.
 
-D3 provides methods to insert, update and remove nodes as needed, so it spossible to 
+D3 provides methods to insert, update and remove nodes as needed, so it is possible to 
 generate the DOM structure based on data:
 
 ```js
 // Select
 var p = d3.selectAll("p")
   // Join
-  .data(['Visualising', 'Migration', 'Flow', 'Data']);
+  .data(['Visualizing', 'Migration', 'Flow', 'Data']);
   
 // Enter
 p.enter().append('p');
@@ -87,11 +85,10 @@ p.exit().remove();
 p.text(String);
 ```
 
-This works by D3 creating a virtual selection with placeholder nodes bound to the missing nodes.
-`enter` and `exit` are just filters on the selection which return nodes which are missing respective supernumerous in the DOM.
+Here we create any missing paragraph before we set the text content. This works because D3 is creating  a virtual selection with placeholder nodes bound to the missing nodes.
+`enter` and `exit` are just filters on the selection which return nodes which are missing or superflous in the DOM. In the example `enter` adds a paragraph node (appending it to the document), `exit' simply removes paragraphs we dont need for the given dataset.
 
-These are the core concepts of D3, explaining D3 in depth is beyond the scope of this document. For more information
-about tying addition and removal of nodes based on data, read about data joins in [Mike Bostock's blog](http://bost.ocks.org/mike/join/).
+These are the core concepts of D3, explaining D3 in depth is beyond the scope of this document. For more information about tying addition and removal of nodes based on data, read about data joins in [Mike Bostock's blog](http://bost.ocks.org/mike/join/).
 
 ## D3 and SVG
 [Scalable Vector Graphics](http://www.w3.org/Graphics/SVG/) (SVG)
