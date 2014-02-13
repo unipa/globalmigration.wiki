@@ -87,10 +87,12 @@ SVG can be embedded in HTML pages and styled with CSS:
 ```
 
 D3 combined with inlined SVG renders it possible to create
-[interactive charts in the browser](https://github.com/mbostock/d3/wiki/Gallery).
+[interactive graphics in the browser](https://github.com/mbostock/d3/wiki/Gallery).
 
 ## Project Structure
-The source code is hosted on [Github](https://github.com): https://github.com/null2/globalmigration.
+The source code of the globalmigration project is hosted on
+[Github](https://github.com): https://github.com/null2/globalmigration.
+
 The project uses [Grunt](http://gruntjs.com/) as a build tool, which performs the following tasks:
 
 * Lint JavaScript files
@@ -98,9 +100,10 @@ The project uses [Grunt](http://gruntjs.com/) as a build tool, which performs th
 * Filter data
 * Compile data
 
-The website consists of one single HTML file, which references
+The website consists of a single HTML file, which references
 [several JavaScript files](https://github.com/null2/globalmigration/tree/master/lib).
-The chart is initialized and configured from within a `<script>` tag:
+
+The chart is then initialized and configured from within a `<script>` tag:
 
 ```js
 d3.json('json/migrations.json', function(data) {
@@ -119,17 +122,20 @@ d3.json('json/migrations.json', function(data) {
 });
 ```
 
-First, the `migrations.json` data is requested and parsed via `d3.json`.
-Once loaded, it gets passed to `Globalmigration.chart` together with some configuration options.
+First, [migrations.json](https://github.com/null2/globalmigration/blob/master/json/migrations.json)
+is requested and parsed via `d3.json`.
+Once loaded, it gets passed to `Globalmigration.chart`
+(defined in [lib/chart.js](https://github.com/null2/globalmigration/blob/master/lib/chart.js))
+together with some configuration options.
 
 ## Data Preperation
-The `migrations.json` file is preprocessed to minimize computation needs on the client.
-Processing is taken in two steps:
+The [migrations.json](https://github.com/null2/globalmigration/blob/master/json/migrations.json)
+file is being preprocessed to minimize computation needs on the client.
+There are taken several optimisations described below:
 
-1. Filter countries
-2. Build matrix
-
-The input CSV looks like this:
+### Filter countries with small migration flows
+The [input CSV](https://github.com/null2/globalmigration/blob/master/data/Flow%20Data%20for%20Online%20Viz.csv)
+looks like this:
 
 ```csv
 originregion_id,originregion_name,destinationregion_id,destinationregion_name,regionflow_1990,regionflow_1995,regionflow_2000,regionflow_2005,xxx,origin_iso,origin_name,destination_iso,destination_name,countryflow_1990,countryflow_1995,countryflow_2000,countryflow_2005
@@ -137,7 +143,9 @@ originregion_id,originregion_name,destinationregion_id,destinationregion_name,re
 10,"Latin America",6,"South Asia",6881,4620,833,192,,"ABW","Aruba","AFG","Afghanistan",0,0,0,0
 ```
 
-Step one takes a 'countries.csv' file which specifies whether a country should be displayed:
+The [filter task](https://github.com/null2/globalmigration/blob/master/tasks/filter.js)
+takes a [countries.csv](https://github.com/null2/globalmigration/blob/master/data/countries.csv)
+file which specifies whether a country should be displayed:
 
 ```csv
 iso,show (1 = yes; 2 = no)
@@ -145,7 +153,11 @@ USA,1
 FIN,0
 ```
 
-The output csv file is then preprocessed and converted to a JSON file:
+### Compile `migrations.json`
+The output from the filter step above is now taken as input for the
+[compilation task](https://github.com/null2/globalmigration/blob/master/tasks/compile.js).
+
+The resulting `migrations.json` looks like this:
 
 ```json
 {
@@ -172,43 +184,29 @@ The output csv file is then preprocessed and converted to a JSON file:
 }
 ```
 
-`regions` lists the indices where regions start.
-`names` map indices to labels.
-`matrix` lists the migration streams per year.
-
+To reduce the amount of chords displayed at any time the data is accumulated as region flows.
+The graph starts collapsed and the user can expand a region to see individual country flows.
+There are only two regions collapsed at any time, when the user expands a new region,
+the first one gets closed, if there were two. To achieve this the region flows are
+stored in the flow `matrix`, followed by the appropriate country flows. A `regions` index
+keeps track of the region flows. Expanding a region is then done by displaying all flows
+in the matrix between the current region index and the next region index. To display
+labels, region and country `names` are listed.
 
 ## Extending D3
-### [`d3.layout.chord`](https://github.com/mbostock/d3/wiki/Chord-Layout)
-* One chord per direction
-* Add data (used in tooltips)
-
-### [`d3.svg.chord`](https://github.com/mbostock/d3/wiki/SVG-Shapes#wiki-chord)
-* Add padding
-
-## Other tasks
-### Compute color variations for each country based on region color
-
-### Info Tooltips
-* group info
-* chord info
-
-### Transitions
-* Country - Region (closing a region)
-* meld previous chord
-
-### Timeline
-* remember the groups
-* Remember the chords
-
-### Calculate label position
-
-### hide other chords on mouseover
-
-### Act on resize / resposiveness
-* Set svg width
-
-## Some words on performance
-* optimize initial rendering time
-* FF bad
-* Chrome/Chromium good
-
+While D3 provides helpful [layouts](https://github.com/mbostock/d3/wiki/Layouts)
+for [generating chrords](https://github.com/mbostock/d3/wiki/Chord-Layout),
+they had to be extended to fit the requirements of migration flow charts.
+One major difference between the chart provided by D3 and the needs of migration
+flow charts is the fact that migration flow charts display two chords
+(A chord is a shape which shows a single flow.
+It is a geometry which consists of two arcs connected with two bezier curves.)
+for every direction, one for emigration and one for imigration.
+The other difference is that the chords end with slightly smaller radius,
+to distinguish direction.
+In order to display tooltips and numbers the data was added to the data generated
+by the layout.
+The modified [chord layout](https://github.com/null2/globalmigration/blob/master/lib/layout.js)
+can be found together with the extended
+[chord shape](https://github.com/null2/globalmigration/blob/master/lib/chord.js)
+in the projects `lib/` folder.
