@@ -19,7 +19,7 @@ SVG can be scripted via DOM API and styled with CSS, similar to HTML.
 With D3 it is possible to build [complex interactive graphics in the browser](https://github.com/mbostock/d3/wiki/Gallery).
 
 ## Data Processing
-To minimize computation needs on the client, raw data is preprocessed and transformed to a structure best suited for the JavaScript language which in turn generates the visible circular plot. While the CSV format is a good fit for tabular data interchange, JSON ([JavaScript Object Notation](http://json.org/)) has the ability to hold complex structured data. The output of the transform step is therefore JSON-formatted.
+To minimize computation needs on the client, raw data is preprocessed and transformed to a structure best suited for the JavaScript language which in turn generates the visible circular plot. While the CSV format is a good fit for tabular data interchange, JSON ([JavaScript Object Notation](http://json.org/)) has the ability to hold complex structured data and is natively parseable in Javascript programs. The output of the transform step is therefore JSON-formatted.
 
 Preprocessing is a two-step affair:
 * Filter out Countries with too small migration flows
@@ -46,7 +46,7 @@ In this example, `USA` will be shown, whereas `FIN` will be hidden.
 
 The result of the first step is exactly like the input CSV, except that the rows where the value of the `origin_iso` or `destination_iso` columns have a `0` in the countries filter CSV are removed.
 
-The output of step one is then used as input of the second step, the compile step. This one creates a data structure which can be consumed by the Javascript running on the client in a fast an effisient manner.
+The output of step one is then used as input of the second step, the compile step. This one creates a data structure which can be consumed by the Javascript running on the client in a fast and efficient manner.
 
 The resulting final JSON looks like this:
 
