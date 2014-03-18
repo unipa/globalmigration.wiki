@@ -79,7 +79,7 @@ To reduce the amount of chords displayed at any time, data is accumulated in reg
 
 There are only two regions expanded to individual countries at any time, again for perfomance and focus reasons. When the user expands a third region, the first region collapses. 
 
-To achieve this, the region flows are stored in the flow `matrix` in the data structure, followed by the appropriate country flows. A `regions` index keeps track of the region flows. Expanding a region is then done by displaying all flows in the matrix between the current region index and the next region index. To display labels, region and country `names` are included.
+To achieve this, the region flows are stored in the flow `matrix` in the data structure, followed by the appropriate country flows. A `regions` index keeps track of the region flows. Expanding a region is then done by displaying all flows in the matrix between the current region index and the next region index. To display labels, region and country `names` are included. More on matrices and the data format can be found [here](https://github.com/mbostock/d3/wiki/Chord-Layout#matrix).
 
 An implementation of these tasks as well as a description and usage instructions can be found in the [Circular Migration Plot Library](https://github.com/null2/circular-migration-plot).
 
@@ -90,6 +90,9 @@ the original implementation had to be extended to fit the requirements of migrat
 
 One major difference between the chord provided by D3 and the one used in migration
 flow charts is the fact that migration flow charts displays two directed chords, one for each direction (in and out).
+
+TODO: add screenshots of original d3 chord and our chord
+http://bl.ocks.org/mbostock/4062006
 
 A chord is a shape which displays a single flow. It is a geometric shape with two arcs connected with two bezier curves. The other difference to the original D3 chord is that chord ends on a slightly smaller radius of the main circle to distinguish direction.
 
