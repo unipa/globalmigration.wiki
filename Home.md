@@ -1,11 +1,5 @@
 # Creating interactive circular plots for the web using D3
-TODO: write intro:
-* Goals
-* Example: Globalmigrationplot
-* Interaction
-* Technologies used: HTML, CSS, JavaScript, D3, SVG, Grunt
 
-## A short introduction to D3
 D3 is a JavaScript library which empowers creating beautiful interactive visualisations in HTML. Although not tied 
 to the Web per se, it is predominantly used to do data-driven manipulations of Web content, especially SVG documents embedded in HTML.
 D3 is the the fourth iteration of a visualization library, its precursors are Prefuse (Java, 2005), Flare (Actionscript, 2007) and Protoviz 
@@ -17,167 +11,37 @@ It has since received great attention and is used in various scenarios,
 especially for data visualisations. It has gained considerable traction in the relatively new
 discipline of data journalism.
 
-The strength of D3 lies in its unique way to join data to DOM elements (the basic building blocks of HTML and SVG documents),
-which enables very efficient dynamic manipulations of page contents. It all starts with selecting DOM nodes with CSS selectors.
-A typical selection in D3 would be:
-
-```js
-d3.selectAll('p');
-```
-
-This selects all paragraphs (tag name 'p') in the document. The selector strings are the same as in the 
-[W3C Selectors API](http://www.w3.org/TR/selectors-api/), but with a twist on the returned value.
-This is the same selector (all paragraphs in the document) called via the standard javascript DOM API:
-
-```js
-document.getElementsByTagName('p');
-```
-
-That DOM API call returns an array of DOM nodes, as expected, the difference to D3 is that D3
-returns a [D3 Selection Object](https://github.com/mbostock/d3/wiki/Selections),
-on which a plethora of useful methods can be called. All of these methods are chainable, meaning that
-the return value of these methods is again a D3 Object. This leads to the typical D3 coding style
-
-```js
-d3.selectAll(...)
-  .data(...)
-  .attr(...)
-  .text(...)
-  .css(...)
-  ...
-```
-
-The most important feature of D3 is [data binding](https://github.com/mbostock/d3/wiki/Selections#wiki-data):
-
-```js
-d3.selectAll("p")
-  .data(['Visualizing', 'Migration', 'Flow', 'Data']);
-```
-
-Here an array containing the four elements 'Visualizing', 'Migration', 'Flow' and 'Data'
-is bound to the previously selected paragraphs. Now it is possible to manipulate the selection depending on that data. For example we can assign each element of the data array to the text content
-of the paragraphs:
-
-```js
-d3.selectAll("p")
-  .data(['Visualising', 'Migration', 'Flow', 'Data'])
-  .text(function(d) { return d; });
-```
-
-This code snippet assumes that there are already enough elements in the DOM and updates the first four paragraphs found in the page with our four strings and leaves any other paragraph untouched.
-
-D3 provides methods to insert, update and remove nodes as needed, so it is possible to 
-generate the DOM structure based on data:
-
-```js
-// Select
-var p = d3.selectAll("p")
-  // Join
-  .data(['Visualizing', 'Migration', 'Flow', 'Data']);
-  
-// Enter
-p.enter().append('p');
-
-// Exit
-p.exit().remove();
-
-// Update
-p.text(String);
-```
-
-Here we create any missing paragraph before we set the text content. This works because D3 is creating  a virtual selection with placeholder nodes bound to the missing nodes.
-`enter` and `exit` are just filters on the selection which return nodes which are missing or superflous in the DOM. In the example `enter` adds a paragraph node (appending it to the document), `exit' simply removes paragraphs we dont need for the given dataset.
-
-These are the core concepts of D3, explaining D3 in depth is beyond the scope of this document. For more information about tying addition and removal of nodes to data, read about data joins in [Mike Bostock's blog](http://bost.ocks.org/mike/join/).
-
 ## D3 and SVG
 [Scalable Vector Graphics](http://www.w3.org/Graphics/SVG/) (SVG)
 is an XML-based vector image format that has support for interactivity and animation.
+Embedding SVG inside HTML documents render it possible to dynamically create shapes other than rectangles, like circles and bézier curves.
+SVG can be scripted via DOM API and styled with CSS.
+Together with D3 you can build [interactive graphics in the browser](https://github.com/mbostock/d3/wiki/Gallery).
 
-SVG can be embedded in HTML pages and styled with CSS:
+## Data Processing
+To minimize computation needs on the client, the data is preprocessed and converted to a structure which is best suited for the JavaScript which generates the circular plot. While CSV is a best fit for data interchange, JSON ([JavaScript Object Notation](http://json.org/)) has the ability to hold structured data.
+An important step is to filter countries which have very small migration flows. Otherwise the graphic becomes too complex with too many elements and gets unresponsive. Many fine shapes also makes it difficult to read the plot and distracts from the important flows.
 
-```html
-<!DOCTYPE html>
-<h1>Welcome</h1>
-<svg>
-  <rect height="100" width="100" style="fill: #ff00ff" />
-</svg>
-```
-
-D3 combined with inlined SVG renders it possible to create
-[interactive graphics in the browser](https://github.com/mbostock/d3/wiki/Gallery).
-
-## Project Structure
-TODO: describe git, git checkout (or download zip) as well as npm install
-
-The source code of the globalmigration project is hosted on
-[Github](https://github.com): https://github.com/null2/globalmigration.
-
-The project uses [Grunt](http://gruntjs.com/) as a build tool, which performs the following tasks:
-
-* Lint JavaScript files
-* Run unit tests
-* Filter data
-* Compile data
-
-The website consists of a single HTML file, which references
-[several JavaScript files](https://github.com/null2/globalmigration/tree/master/lib).
-
-The chart is then initialized and configured from within a `<script>` tag:
-
-```js
-d3.json('json/migrations.json', function(data) {
-  var chart = Globalmigration.chart(data, {
-    element: '#diagram',
-    animationDuration: 500,
-    margin: 125,
-    arcPadding: 0.04,
-    layout: {
-      threshold: 50000,
-      labelThreshold: 5000
-    }
-  });
-
-  chart.draw(2005);
-});
-```
-
-First, [migrations.json](https://github.com/null2/globalmigration/blob/master/json/migrations.json)
-is requested and parsed via `d3.json`.
-Once loaded, it gets passed to `Globalmigration.chart`
-(defined in [lib/chart.js](https://github.com/null2/globalmigration/blob/master/lib/chart.js))
-together with some configuration options.
-
-## Data Preperation
-The [migrations.json](https://github.com/null2/globalmigration/blob/master/json/migrations.json)
-file is being preprocessed to minimize computation needs on the client.
-There are taken several optimisations described below:
-
-### Filter countries with small migration flows
-The [input CSV](https://github.com/null2/globalmigration/blob/master/data/Flow%20Data%20for%20Online%20Viz.csv)
-looks like this:
-
+The interchange CSV looks like this:
 ```csv
-originregion_id,originregion_name,destinationregion_id,destinationregion_name,regionflow_1990,regionflow_1995,regionflow_2000,regionflow_2005,xxx,origin_iso,origin_name,destination_iso,destination_name,countryflow_1990,countryflow_1995,countryflow_2000,countryflow_2005
-10,"Latin America",10,"Latin America",638385,628290,680458,671267,,"ABW","Aruba","ABW","Aruba",0,0,0,0
-10,"Latin America",6,"South Asia",6881,4620,833,192,,"ABW","Aruba","AFG","Afghanistan",0,0,0,0
+originregion_name,destinationregion_name,origin_iso,origin_name,destination_iso,destination_name,countryflow_1990,countryflow_1995,countryflow_2000,countryflow_2005
+North America,North America,CAN,Canada,CAN,Canada,0,0,0,0
+North America,North America,CAN,Canada,USA,United States,1509,190436,238,28
+North America,North America,USA,United States,CAN,Canada,56108,635,84430,96074
+North America,North America,USA,United States,USA,United States,0,0,0,0
 ```
 
-The [filter task](https://github.com/null2/globalmigration/blob/master/tasks/filter.js)
-takes a [countries.csv](https://github.com/null2/globalmigration/blob/master/data/countries.csv)
-file which specifies whether a country should be displayed:
-
+Filtering is done by reading a CSV file, which defines which countries are visible (1 = yes; 2 = no), eg:
 ```csv
-iso,show (1 = yes; 2 = no)
+iso,show
 USA,1
 FIN,0
 ```
+In this case, `USA` will be shown, whereas `FIN` will be hidden. The result is exactly like the input CSV, except that the rows, where either `origin_iso` or `destination_iso` have a `0` in the countries filter CSV, are filtered out.
 
-### Compile `migrations.json`
-The output from the filter step above is now taken as input for the
-[compilation task](https://github.com/null2/globalmigration/blob/master/tasks/compile.js).
+This CSV is then used as input of the compile step. Here we create a data structure, which can be consumed by the client in an efficient matter.
 
-The resulting `migrations.json` looks like this:
+The resulting JSON looks like this:
 
 ```json
 {
@@ -213,6 +77,8 @@ keeps track of the region flows. Expanding a region is then done by displaying a
 in the matrix between the current region index and the next region index. To display
 labels, region and country `names` are listed.
 
+An implementation of these tasks as well as a description and usage instructions can be found in the [Circular Migration Plot Library](https://github.com/null2/circular-migration-plot).
+
 ## Extending D3
 While D3 provides helpful [layouts](https://github.com/mbostock/d3/wiki/Layouts)
 for [generating chrords](https://github.com/mbostock/d3/wiki/Chord-Layout),
@@ -226,11 +92,12 @@ The other difference is that the chords end with slightly smaller radius,
 to distinguish direction.
 In order to display tooltips and numbers the data was added to the data generated
 by the layout.
-The modified [chord layout](https://github.com/null2/globalmigration/blob/master/lib/layout.js)
+The modified [chord layout](https://github.com/null2/circular-migration-plot/blob/master/lib/layout.js)
 can be found together with the extended
-[chord shape](https://github.com/null2/globalmigration/blob/master/lib/chord.js)
-in the projects `lib/` folder.
+[chord shape](https://github.com/null2/circular-migration-plot/blob/master/lib/chord.js)
+in the `lib/` folder of the [Circular Migration Plot Library](https://github.com/null2/circular-migration-plot).
 
-TODO: conclusion / summary
-* OpenWeb technologies rendered interactive possible / made them widely used
-* Interactive visualisations made data explorable at all
+## Conclusion / Summary
+TODO
+* OpenWeb technologies made interactive charts possible / made them widely used
+* Interactive visualisations sometimes make data explorable at all
