@@ -44,7 +44,7 @@ FIN,0
 ```
 In this example, `USA` will be shown, whereas `FIN` will be hidden. 
 
-The result of the first step is exactly like the input CSV, except that the rows where the `origin_iso` or `destination_iso` columns have a `0` in the countries filter CSV, are filtered out.
+The result of the first step is exactly like the input CSV, except that the rows where the value of the `origin_iso` or `destination_iso` columns have a `0` in the countries filter CSV are removed.
 
 The output of step one is then used as input of the second step, the compile step. This one creates a data structure which can be consumed by the Javascript running on the client in a fast an effisient manner.
 
