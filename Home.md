@@ -75,15 +75,11 @@ The resulting final JSON looks like this:
 }
 ```
 
-To reduce the amount of chords displayed at any time, data is accumulated as region flows.
-The graph starts collapsed and the user can expand a region to see individual country flows by clinking on the region.
+To reduce the amount of chords displayed at any time, data is accumulated in region flows. Only Region flows are initially displayed in the plot. The user can expand a region to see individual country flows by clicking on the region.
 
-There are only two regions expanded at any time, when the user expands a third region,
-the first one collapses. To achieve this, the region flows are
-stored in the flow `matrix`, followed by the appropriate country flows. A `regions` index
-keeps track of the region flows. Expanding a region is then done by displaying all flows
-in the matrix between the current region index and the next region index. To display
-labels, region and country `names` are listed.
+There are only two regions expanded to individual countries at any time, again for perfomance and focus reasons. When the user expands a third region, the first region collapses. 
+
+To achieve this, the region flows are stored in the flow `matrix` in the data structure, followed by the appropriate country flows. A `regions` index keeps track of the region flows. Expanding a region is then done by displaying all flows in the matrix between the current region index and the next region index. To display labels, region and country `names` are included.
 
 An implementation of these tasks as well as a description and usage instructions can be found in the [Circular Migration Plot Library](https://github.com/null2/circular-migration-plot).
 
