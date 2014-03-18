@@ -91,7 +91,7 @@ the original implementation had to be extended to fit the requirements of migrat
 One major difference between the chord provided by D3 and the one used in migration
 flow charts is the fact that migration flow charts displays two directed chords, one for each direction (in and out).
 
-A chord is a shape which displays a single flow. It is a geometric shape with two arcs connected with two bezier curves. The other difference to the original D3 chord is that chord ends on a slightly smaller radius of the main circle to distinguish direction. In order to display tooltips and numbers on mouse hover, the necessary data was added.
+A chord is a shape which displays a single flow. It is a geometric shape with two arcs connected with two bezier curves. The other difference to the original D3 chord is that chord ends on a slightly smaller radius of the main circle to distinguish direction.
 
 The modified [chord layout](https://github.com/null2/circular-migration-plot/blob/master/lib/layout.js)
 can be found alogn with the extended
