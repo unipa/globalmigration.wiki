@@ -14,7 +14,7 @@ discipline of data journalism.
 ## D3 and SVG
 [Scalable Vector Graphics](http://www.w3.org/Graphics/SVG/) (SVG)
 is an XML-based vector image format that has support for interactivity and animation.
-Embedding SVG inside HTML documents render it possible to dynamically create shapes other than rectangles, like circles and bézier curves.
+Embedding SVG inside HTML documents make it possible to dynamically create shapes other than rectangles, like circles and bézier curves.
 SVG can be scripted via DOM API and styled with CSS.
 Together with D3 you can build [interactive graphics in the browser](https://github.com/mbostock/d3/wiki/Gallery).
 
