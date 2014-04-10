@@ -4,6 +4,12 @@ Explore new estimates of migration flows between and within regions for five-yea
 by [Nikola Sander](http://www.oeaw.ac.at/vid/staff/staff_nikola_sander.shtml), [Guy J. Abel](http://www.oeaw.ac.at/vid/staff/staff_guy_abel.shtml) & [Ramon Bauer](http://www.oeaw.ac.at/vid/staff/staff_ramon_bauer.shtml)  
 at the [Wittgenstein Centre for Demography and Global Human Capital ](http://www.wittgensteincentre.org/)
 
+
+## How to read the plot
+Origins and destinations are represented by the circle’s segments. Each region/country is assigned a colour. Flows have the same colour as their origin and the width indicates their size. The direction of the flow is also shown by the gap between flow and country/region: small gap indicates origin; large gap indicates destination. Click on a segment to switch between country and region view.
+
+Switch between time periods using Ctrl and number keys (1,2,3,4); reset the plot using Ctrl and r; zoom in/out with Ctrl and +/-
+
 ## About the Data
 The bilateral flows between 196 countries are estimated from sequential stock tables. They are comparable across countries and capture the number of people who changed their country of residence over five-year periods. The estimates reflect migration transitions and thus cannot be compared to annual movements flow data published by United Nations and Eurostat.
 
