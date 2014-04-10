@@ -1,7 +1,7 @@
 # The global flow of people
 Explore new estimates of migration flows between and within regions for five-year periods, 1990 to 2010. Click on a region to discover flows country-by-country.
 
-by [Nikola Sander](http://www.oeaw.ac.at/vid/staff/staff_nikola_sander.shtml), [Guy J. Abel](http://www.oeaw.ac.at/vid/staff/staff_guy_abel.shtml) & [Ramon Bauer](http://www.oeaw.ac.at/vid/staff/staff_ramon_bauer.shtml)
+by [Nikola Sander](http://www.oeaw.ac.at/vid/staff/staff_nikola_sander.shtml), [Guy J. Abel](http://www.oeaw.ac.at/vid/staff/staff_guy_abel.shtml) & [Ramon Bauer](http://www.oeaw.ac.at/vid/staff/staff_ramon_bauer.shtml)  
 at the [Wittgenstein Centre for Demography and Global Human Capital ](http://www.wittgensteincentre.org/)
 
 ## About the Data
